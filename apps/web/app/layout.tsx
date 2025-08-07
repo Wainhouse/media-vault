@@ -1,6 +1,8 @@
-import Layout from "./components/Layouts";
+// app/layout.tsx
 import "./globals.css";
 import type { Metadata } from "next";
+import { AuthProvider } from "./context/AuthContext";
+import Layout from "./components/Layouts";
 
 export const metadata: Metadata = {
   title: "Media Vault",
@@ -15,7 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Layout>{children}</Layout>
+        <AuthProvider>
+          <Layout>{children}</Layout>
+        </AuthProvider>
       </body>
     </html>
   );
